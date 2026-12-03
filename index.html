@@ -126,9 +126,9 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .anim .feat .txt.reveal.on{transform:none}
 .anim .final h2{transform:scale(calc(.9 + var(--f,1)*.1));opacity:calc(.3 + var(--f,1)*.7)}
 @media(prefers-reduced-motion:reduce){.bgfx,.fan .ph{animation:none}}
-/* phones & touch screens: iOS WebKit misdraws the 9 stacked depth layers, so build the body from just
-   the two faces and the two side strips there, a simple box iOS draws reliably */
-@media (hover:none),(max-width:900px){.dev .lay{display:none}.dev .front{box-shadow:0 30px 60px -25px #000c}}
+/* build the body from just the two faces and the two side strips: the 9 stacked depth layers drew a
+   striped, jagged copper rim on tilted phones (and iOS WebKit misdrew them), the side strips alone stay crisp */
+.dev .lay{display:none}.dev .front{box-shadow:0 30px 60px -25px #000c}
 .navr{display:flex;align-items:center;gap:12px}
 .lang{display:flex;padding:3px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff22}
 .lang button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-weight:700;font-size:14px;color:var(--mute)}
