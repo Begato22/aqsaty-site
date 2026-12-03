@@ -1,0 +1,290 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aqsati Landing Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="screens/en/month.webp">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product launch page for an Egyptian instalments tracker
+   IDEA the month's instalment slip: each section is one thing you settle each month
+   PICTURE a fan of three real iPhones over a slowly moving forest-green field, centre one cycling screens
+   COLOUR forest night ground, app green #5CC08A leads, mint ink, amber accent for due dates
+   TYPE Readex Pro for display, IBM Plex Sans Arabic for text
+   LAYOUT laptop: copy right, phones left (RTL); phone: copy, phones, then sections stacked */
+:root{color-scheme:dark;--bg:#0b1510;--bg2:#0f1d16;--ink:#eaf5ee;--mute:#9fb7a8;--green:#5cc08a;--deep:#1f7a4a;--amber:#ffb74d;--line:#1f3328;--card:#122219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Readex Pro",sans-serif}
+.brand img{width:38px;height:38px;border-radius:10px}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:var(--green);color:#00210f;font-weight:700;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #ffffff33}
+.btn:hover{filter:brightness(1.08)}
+.hero{position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 120px);padding-bottom:80px;background:var(--bg)}
+.bgfx{position:absolute;inset:-20%;background:radial-gradient(40% 50% at 25% 40%,#1f7a4a88,transparent 70%),radial-gradient(35% 45% at 80% 20%,#5cc08a40,transparent 70%),radial-gradient(45% 40% at 60% 90%,#ffb74d1f,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1.12}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:20px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:28px;margin-top:36px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:700 26px "Readex Pro",sans-serif;color:var(--green)}
+.facts span{font-size:14px;color:var(--mute)}
+.fan{position:relative;height:clamp(500px,52vw,680px);margin-bottom:40px}
+.ph{--w:250px;position:absolute;width:var(--w);aspect-ratio:472/988;border-radius:calc(var(--w)*.165);padding:calc(var(--w)*.032);background:linear-gradient(145deg,#7d95ba,#22314c 34%,#3b5174 52%,#8aa1c4 64%,#1a2740);box-shadow:0 40px 70px -25px #000c}
+.ph .sc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.135);overflow:hidden;background:#151716;border:calc(var(--w)*.012) solid #050505}
+.ph .sc::before{content:"";position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:28%;height:3.9%;border-radius:99px;background:#000;z-index:2}
+.ph img{position:absolute;left:0;top:5.6%;width:100%;height:auto;transition:opacity .6s}
+.fan .p1{left:-2%;top:13%;--w:clamp(170px,17vw,230px);animation:bob 7s ease-in-out infinite}
+.fan .p2{left:50%;top:0;--w:clamp(220px,22vw,290px);z-index:2;animation:bob2 6s ease-in-out infinite}
+.fan .p3{right:-2%;top:13%;--w:clamp(170px,17vw,230px);animation:bob 8s ease-in-out infinite reverse}
+@keyframes bob{50%{translate:0 -12px}}
+@keyframes bob2{50%{translate:0 -16px}}
+.notif{position:absolute;z-index:3;left:50%;bottom:-7%;transform:translateX(-50%);width:min(340px,90%);display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#16241cf7;border:1px solid #ffffff1a;backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px #000}
+.notif img{width:36px;height:36px;border-radius:9px}
+.notif b{display:block;font-size:14px}.notif span{font-size:13px;color:var(--mute)}
+section{overflow-x:clip;padding-block:clamp(56px,8vw,110px)}
+.sec-h{max-width:40em;margin-bottom:40px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);line-height:1.2}
+.sec-h p{color:var(--mute);margin:12px 0 0}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:36px;border-top:1px solid var(--line)}
+.feat:nth-child(even) .shot{order:-1}
+.feat h3{font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin-bottom:12px}
+.feat p{color:var(--mute);margin:0 0 16px}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{display:flex;gap:10px;align-items:baseline}
+.feat li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);translate:0 -2px}
+.shot{display:grid;place-items:center;padding:30px 0;border-radius:28px;background:radial-gradient(70% 70% at 50% 50%,#1f7a4a55,transparent 70%),var(--card);border:1px solid var(--line)}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;background:#1d3527;color:var(--green);font-size:14px;font-weight:500;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tile{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.tile svg{width:36px;height:36px;color:var(--green);margin-bottom:12px}
+.tile h3{font-size:19px;margin-bottom:6px}
+.tile p{margin:0;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{padding:26px;border-radius:20px;background:linear-gradient(160deg,#1a3325,#10201a);border:1px solid var(--line)}
+.step i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--green);color:#00210f;font:700 20px "Readex Pro",sans-serif;font-style:normal;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:15px}
+.final{position:relative;overflow:hidden;text-align:center;background:linear-gradient(135deg,#1f7a4a,#14452b)}
+.final h2{font-size:clamp(32px,4.4vw,56px);line-height:1.15}
+.final p{color:#d7eee0;margin:14px auto 28px;max-width:32em}
+.final .btn{background:#fff;color:#0d3b23}
+footer{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.links{display:none}.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot{order:0}.steps{grid-template-columns:minmax(0,1fr)}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 96px)}}
+@media(max-width:520px){.fan .p1,.fan .p3{--w:140px;top:16%}.fan .p2{--w:200px}.fan{height:470px}}
+.bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:var(--green);transform-origin:right;transform:scaleX(var(--prog,0))}
+.hero{--sp:0}
+.bgfx{translate:0 calc(var(--sp)*120px)}
+.fan{transform:translateY(calc(var(--sp)*-40px))}
+.fan .p1{z-index:1;transform:perspective(1400px) translateX(calc(var(--sp)*-60px)) rotateY(22deg) rotateZ(calc(-4deg - var(--sp)*5deg))}
+.fan .p3{z-index:1;transform:perspective(1400px) translateX(calc(var(--sp)*60px)) rotateY(-22deg) rotateZ(calc(4deg + var(--sp)*5deg))}
+.fan .p2{z-index:2;transform:perspective(1600px) translateX(-50%) rotateY(calc(-8deg + var(--sp)*8deg)) rotateX(3deg) scale(calc(1 + var(--sp)*.05))}
+.notif{transform:translateX(-50%) translateY(calc(var(--sp)*60px));opacity:calc(1 - var(--sp)*1.4)}
+.hero h1,.hero .lead,.hero .cta,.hero .facts{transform:translateY(calc(var(--sp)*-30px));opacity:calc(1 - var(--sp)*.9)}
+.shot{perspective:1100px}
+.dev{position:absolute;width:var(--w);aspect-ratio:472/988;transform-style:preserve-3d;--d:calc(var(--w)*.036);--h:calc(var(--w)*2.0932)}
+.shot .dev{position:relative;--w:clamp(200px,22vw,270px)}
+.flip{transform:rotateY(calc(var(--r,0)*1deg)) rotateX(calc(var(--r,0)*.035deg));will-change:transform}
+.dev .face{position:absolute;inset:0;width:auto;--w:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dev .front{transform:translateZ(calc(var(--d)/2))}
+.dev .back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));box-shadow:0 30px 60px -25px #000c}
+.lay{position:absolute;inset:0;display:block;border-radius:calc(var(--w)*.165);background:linear-gradient(90deg,#1b2740,#7f97bc 6%,#56709a 50%,#7f97bc 94%,#1b2740);transform:translateZ(calc(var(--d)*(var(--k) - 4)/8*.9))}
+.lay:nth-child(1){--k:0}.lay:nth-child(2){--k:1}.lay:nth-child(3){--k:2}.lay:nth-child(4){--k:3}.lay:nth-child(5){--k:4}.lay:nth-child(6){--k:5}.lay:nth-child(7){--k:6}.lay:nth-child(8){--k:7}.lay:nth-child(9){--k:8}
+.edge{position:absolute;display:block;top:7.6%;bottom:7.6%;left:50%;width:calc(var(--d)*.9);margin-left:calc(var(--d)*-.45);background:linear-gradient(90deg,#1b2740,#7f97bc 30%,#a9bddb 50%,#6d85aa 70%,#1b2740)}
+.edge.r{transform:rotateY(90deg) translateZ(calc(var(--w)*.4995))}
+.edge.l{transform:rotateY(-90deg) translateZ(calc(var(--w)*.4995))}
+.edge::before{content:"";position:absolute;left:15%;right:15%;top:20%;height:12%;border-radius:4px;background:linear-gradient(90deg,#2c3d5c,#b9cbe6,#2c3d5c)}
+.edge.l::before{top:10%;height:18%}
+.back{padding:calc(var(--w)*.032)}
+.back .glass{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.135);background:radial-gradient(130% 80% at 25% 0%,#4a6489 0%,#2a3c5c 42%,#1b2943 100%);box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 2px 30px #ffffff12;overflow:hidden}
+.back .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,#ffffff17 44%,transparent 60%)}
+.cam{position:absolute;top:2.2%;left:3%;right:3%;height:21%;border-radius:calc(var(--w)*.11);background:linear-gradient(170deg,#55709a,#2c3f60 55%,#22324f);box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 6px #0006,0 8px 18px #0008}
+.cam i{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a5d8c 0,#0b0f1c 40%,#030406 70%);box-shadow:0 0 0 calc(var(--w)*.012) #141e33,0 0 0 calc(var(--w)*.017) #a9bddbaa,0 3px 6px #000a}
+.cam i:nth-child(1){left:5%;top:4%}.cam i:nth-child(2){left:5%;bottom:4%}.cam i:nth-child(3){left:27%;top:26%}
+.cam b{position:absolute;right:8%;top:16%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff8df,#c9c0a0);box-shadow:0 0 0 2px #1b2740}
+.cam s{position:absolute;right:8%;bottom:18%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1a2236,#05070d);box-shadow:0 0 0 2px #1b2740}
+.cam u{position:absolute;right:22%;top:44%;width:3%;aspect-ratio:1;border-radius:50%;background:#05070d}
+.anim .shot{background-position:50% calc(50% + var(--t,0)*40px)}
+.anim .reveal{opacity:0;transform:translateY(46px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.anim .reveal.on{opacity:1;transform:none}
+.anim .feat .txt.reveal{transform:translateX(50px)}
+.anim .feat:nth-child(even) .txt.reveal{transform:translateX(-50px)}
+.anim .feat .txt.reveal.on{transform:none}
+.anim .final h2{transform:scale(calc(.9 + var(--f,1)*.1));opacity:calc(.3 + var(--f,1)*.7)}
+@media(prefers-reduced-motion:reduce){.bgfx,.fan .ph{animation:none}}
+.navr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;padding:3px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff22}
+.lang button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-weight:700;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--green);color:#00210f}
+[dir=ltr] .hero h1{letter-spacing:-.025em;font-size:clamp(36px,4.3vw,58px);line-height:1.08}
+@media(max-width:520px){.nav-cta{display:none}}
+@media(max-width:600px){
+.cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.cta .btn{justify-content:center;text-align:center;padding:14px 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{padding:12px 10px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14}
+.facts b{font-size:22px;line-height:1.2}
+.facts span{font-size:13px;line-height:1.35}
+}
+</style>
+
+<div class="bar" aria-hidden="true"></div>
+<div id="page" dir="ltr">
+<nav class="top"><div class="in">
+  <div class="brand"><img src="screens/icon.webp" alt=""><span data-i="t0">Aqsati</span></div>
+  <div class="links"><a href="#features"><span data-i="t1">Features</span></a><a href="#how"><span data-i="t2">How it works</span></a><a href="#more"><span data-i="t3">More</span></a></div>
+  <div class="navr"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">AR</button></div><a class="btn nav-cta" href="prototype.html"><span data-i="t4">Try the prototype</span></a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="bgfx" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <h1><span data-i="t5">All your instalments in one place. Never miss a payment again.</span></h1>
+      <p class="lead"><span data-i="t6">Aqsati brings together your phone, appliance and account instalments like Value and Mylo. It shows what you owe this month, which family member or friend is paying their share, and reminds you before the last day to pay.</span></p>
+      <div class="cta">
+        <a class="btn" href="prototype.html"><span data-i="t7">Try the interactive prototype</span></a>
+        <a class="btn ghost" href="#features"><span data-i="t8">See the features</span></a>
+      </div>
+      <div class="facts">
+        <div><b>3</b><span><span data-i="t9">reminders per instalment</span></span></div>
+        <div><b>100%</b><span><span data-i="t10">works offline</span></span></div>
+        <div><b>2</b><span><span data-i="t11">languages, Arabic and English</span></span></div>
+      </div>
+    </div>
+    <div class="fan" aria-label="App screens" data-aria-ar="شاشات التطبيق">
+      <div class="dev p1"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img src="screens/en/plans.webp" data-shot="plans" alt="Instalments" data-alt-ar="الأقساط"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div>
+      <div class="dev p3"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img src="screens/en/people.webp" data-shot="people" alt="People" data-alt-ar="الأشخاص"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div>
+      <div class="dev p2"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img id="cycle" fetchpriority="high" width="486" height="975" src="screens/en/month.webp" data-shot="month" alt="Month screen" data-alt-ar="شاشة الشهر"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div>
+      <div class="notif"><img src="screens/icon.webp" alt=""><div><b><span data-i="t12">Reminder: Sharp AC</span></b><span><span data-i="t13">Amount 1,850 · 2 days left until the last day to pay</span></span></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="features"><div class="in">
+  <div class="sec-h reveal"><h2><span data-i="t14">Everything you need to close the month with peace of mind</span></h2><p><span data-i="t15">These are real screens from the app; the numbers are sample data.</span></p></div>
+
+  <div class="feat">
+    <div class="txt reveal"><span class="tag"><span data-i="t16">Month</span></span><h3><span data-i="t17">Your month at a glance</span></h3><p><span data-i="t18">A ring shows how much is paid, what is left on you and what others owe. Mark an instalment paid with one tap.</span></p>
+      <ul><li><span data-i="t19">What's left this month, in large type</span></li><li><span data-i="t20">Paid and unpaid in two lists</span></li><li><span data-i="t21">Move between months with the arrows</span></li></ul></div>
+    <div class="shot"><div class="flip dev"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img loading="lazy" decoding="async" width="486" height="975" src="screens/en/month.webp" data-shot="month" alt="Month screen" data-alt-ar="شاشة الشهر"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt reveal"><span class="tag"><span data-i="t22">Instalments</span></span><h3><span data-i="t23">Track every instalment to its last month</span></h3><p><span data-i="t24">Your total remaining and the month you'll be debt-free, plus what's left and the months to go on each instalment.</span></p>
+      <ul><li><span data-i="t25">Search by store or person</span></li><li><span data-i="t26">Filter active and finished</span></li><li><span data-i="t27">A flag on what's due this month</span></li></ul></div>
+    <div class="shot"><div class="flip dev"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img loading="lazy" decoding="async" width="486" height="975" src="screens/en/plans.webp" data-shot="plans" alt="Instalments screen" data-alt-ar="شاشة الأقساط"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt reveal"><span class="tag"><span data-i="t28">People</span></span><h3><span data-i="t29">Know who owes what, and message them on WhatsApp</span></h3><p><span data-i="t30">When someone pays an instalment on your account, Aqsati works out the net balance between you each month and until the last instalment.</span></p>
+      <ul><li><span data-i="t31">What they owe you and what you owe them</span></li><li><span data-i="t32">A ready WhatsApp button for each person</span></li><li><span data-i="t33">Pick several people to see their total</span></li></ul></div>
+    <div class="shot"><div class="flip dev"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img loading="lazy" decoding="async" width="486" height="975" src="screens/en/people.webp" data-shot="people" alt="People screen" data-alt-ar="شاشة الأشخاص"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt reveal"><span class="tag"><span data-i="t34">Schedule</span></span><h3><span data-i="t35">Every month in one grid</span></h3><p><span data-i="t36">Each instalment is a column and each month a row. Tap a circle to mark that month paid or unpaid.</span></p>
+      <ul><li><span data-i="t37">Each month's total beside its name</span></li><li><span data-i="t38">Late months stand out</span></li><li><span data-i="t39">Filter to late months only</span></li></ul></div>
+    <div class="shot"><div class="flip dev"><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="lay" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><div class="ph face front"><div class="sc"><img loading="lazy" decoding="async" width="486" height="975" src="screens/en/schedule.webp" data-shot="schedule" alt="Schedule screen" data-alt-ar="شاشة الجدول"></div></div><div class="ph face back" aria-hidden="true"><div class="glass"><div class="cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div></div></div></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:var(--bg2)"><div class="in">
+  <div class="sec-h reveal"><h2><span data-i="t40">Get started in a minute</span></h2></div>
+  <div class="steps">
+    <div class="step reveal" style="--d:0.00s"><i>1</i><h3><span data-i="t41">Add the instalment</span></h3><p><span data-i="t42">Store name, monthly amount, account and number of months.</span></p></div>
+    <div class="step reveal" style="--d:0.12s"><i>2</i><h3><span data-i="t43">Choose who pays</span></h3><p><span data-i="t44">You or one of your people, and a payment method like Fawry or InstaPay.</span></p></div>
+    <div class="step reveal" style="--d:0.24s"><i>3</i><h3><span data-i="t45">Leave the reminders to us</span></h3><p><span data-i="t46">Reminders on the 1st, the 3rd and the day before the last day to pay.</span></p></div>
+  </div>
+</div></section>
+
+<section id="more"><div class="in">
+  <div class="sec-h reveal"><h2><span data-i="t47">And more</span></h2></div>
+  <div class="tiles">
+    <div class="tile reveal" style="--d:0.0s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18M8.5 8.6A5 5 0 0 0 6 13H5a4 4 0 0 0 0 8h12m3.6-2.2A4 4 0 0 0 18 13a6 6 0 0 0-8.4-5.5"/></svg><h3><span data-i="t48">Works offline</span></h3><p><span data-i="t49">Your data stays on your device. No account, no sign-up.</span></p></div>
+    <div class="tile reveal" style="--d:0.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><h3><span data-i="t50">Backup</span></h3><p><span data-i="t51">Export your data and restore it from a file or text, in the same format as the website.</span></p></div>
+    <div class="tile reveal" style="--d:0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3><span data-i="t52">Accounts and payment methods</span></h3><p><span data-i="t53">Value, Mylo and more, who owns each account, and each person's InstaPay address.</span></p></div>
+    <div class="tile reveal" style="--d:0.3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><h3><span data-i="t54">Light and dark</span></h3><p><span data-i="t55">Light, dark or follow the device, in Arabic or English.</span></p></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="in">
+  <h2><span data-i="t56">Close every month knowing where each pound went</span></h2>
+  <p><span data-i="t57">Try Aqsati on a real-looking iPhone and tap through the screens just like the app.</span></p>
+  <a class="btn" href="prototype.html"><span data-i="t58">Open the interactive prototype</span></a>
+</div></section>
+
+<footer><div class="in"><span><span data-i="t59">Aqsati · a monthly instalments tracker</span></span><span><span data-i="t60">Numbers in the screenshots are sample data</span></span></div></footer>
+</div>
+
+<script>
+{
+const AR={"t0": "أقساطي", "t1": "المميزات", "t2": "إزاي يشتغل", "t3": "كمان", "t4": "جرّب النموذج", "t5": "كل أقساطك في مكان واحد، ومش هتنسى قسط تاني", "t6": "أقساطي بيجمع أقساط الموبايل والأجهزة والحسابات زي Value و Mylo، يقولك المستحق عليك الشهر ده، ومين من أهلك أو صحابك عليه يدفع، ويفكّرك قبل آخر يوم للدفع.", "t7": "جرّب النموذج التفاعلي", "t8": "شوف المميزات", "t9": "تذكيرات لكل قسط", "t10": "يشتغل من غير إنترنت", "t11": "لغتين، عربي و English", "t12": "تذكير بقسط «تكييف شارب»", "t13": "المبلغ 1,850 · متبقٍ يومين على آخر يوم للدفع", "t14": "كل اللي محتاجه عشان تقفل الشهر وانت مرتاح", "t15": "الشاشات دي من التطبيق نفسه، والأرقام اللي فيها بيانات تجريبية.", "t16": "الشهر", "t17": "ملخص الشهر في نظرة واحدة", "t18": "دايرة بتوضح نسبة اللي اتدفع، والمتبقي عليك، والمستحق على الآخرين. علّم القسط مدفوع بضغطة.", "t19": "المتبقي هذا الشهر بخط كبير", "t20": "المدفوع وغير المدفوع في قائمتين", "t21": "تنقّل بين الشهور بالأسهم", "t22": "الأقساط", "t23": "كل قسط بتقدّمه لحد آخر شهر", "t24": "إجمالي المتبقي وآخر شهر هتخلص فيه كل الأقساط، وكل قسط بالمتبقي وعدد الشهور الفاضلة.", "t25": "بحث بالمتجر أو باسم الشخص", "t26": "فلتر النشطة والمنتهية", "t27": "تنبيه للمستحق هذا الشهر", "t28": "الأشخاص", "t29": "اعرف مين عليه كام، وابعتله على واتساب", "t30": "لو حد بيدفع قسط على حسابك، أقساطي بيحسب الصافي بينك وبينه كل شهر ولحد آخر قسط.", "t31": "مستحق لك ومستحق عليك", "t32": "زر واتساب جاهز لكل شخص", "t33": "اختار أكتر من شخص لعرض الإجمالي", "t34": "الجدول", "t35": "جدول الشهور كله قدامك", "t36": "كل قسط عمود وكل شهر صف. اضغط على الدايرة عشان تسجّل الشهر مدفوع أو تلغيه.", "t37": "إجمالي كل شهر جنب اسمه", "t38": "المتأخر بلون واضح", "t39": "فلتر للمتأخرة بس", "t40": "تبدأ في دقيقة", "t41": "ضيف القسط", "t42": "اسم المتجر، القسط الشهري، الحساب، وعدد الشهور.", "t43": "حدد مين بيدفع", "t44": "أنت أو حد من الأشخاص، وطريقة الدفع زي فوري أو InstaPay.", "t45": "سيب التذكير علينا", "t46": "تذكير يوم 1 ويوم 3 وقبل آخر يوم للدفع بيوم.", "t47": "وكمان", "t48": "من غير إنترنت", "t49": "بياناتك محفوظة على جهازك، ومفيش حساب ولا تسجيل.", "t50": "نسخ احتياطي", "t51": "صدّر بياناتك واسترجعها من ملف أو نص، بنفس صيغة الموقع.", "t52": "الحسابات وطرق الدفع", "t53": "Value و Mylo وغيرهم، ومين صاحب كل حساب، وعنوان InstaPay لكل شخص.", "t54": "فاتح وداكن", "t55": "مظهر فاتح أو داكن أو حسب الجهاز، بالعربي أو بالإنجليزي.", "t56": "قفّل الشهر وانت عارف كل جنيه رايح فين", "t57": "جرّب أقساطي على شكل iPhone حقيقي، واضغط على الشاشات زي ما هتستخدمه بالظبط.", "t58": "افتح النموذج التفاعلي", "t59": "أقساطي · تطبيق لمتابعة الأقساط الشهرية", "t60": "الأرقام في الصور بيانات تجريبية"};
+const EN={};
+document.querySelectorAll('[data-i]').forEach(el=>{EN[el.dataset.i]=el.textContent});
+document.querySelectorAll('[data-alt-ar]').forEach(el=>{el.dataset.altEn=el.alt});
+document.querySelectorAll('[data-aria-ar]').forEach(el=>{el.dataset.ariaEn=el.getAttribute('aria-label')});
+const page=document.getElementById('page');
+window.__lang='en';
+function apply(l){
+  window.__lang=l;
+  const d=l==='ar'?AR:EN;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=d[el.dataset.i]});
+  document.querySelectorAll('[data-alt-ar]').forEach(el=>{el.alt=l==='ar'?el.dataset.altAr:el.dataset.altEn});
+  document.querySelectorAll('[data-aria-ar]').forEach(el=>{el.setAttribute('aria-label',l==='ar'?el.dataset.ariaAr:el.dataset.ariaEn)});
+  document.querySelectorAll('img[data-shot]').forEach(el=>{el.src=(l==='ar'?'screens/':'screens/en/')+el.dataset.shot+'.webp'});
+  page.dir=l==='ar'?'rtl':'ltr';document.documentElement.lang=l;
+  document.title=l==='ar'?'أقساطي':'Aqsati Landing Page';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+}
+let start='en';
+try{const v=localStorage.getItem('aqsati-landing-lang');if(v==='ar')start='ar'}catch(e){}
+apply(start);
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;apply(b.dataset.l);try{localStorage.setItem('aqsati-landing-lang',b.dataset.l)}catch(err){}dispatchEvent(new Event('resize'))};
+}
+</script>
+<script>
+{
+const img=document.getElementById('cycle');
+const list=['month','schedule','plans','more'];
+let i=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(img&&!reduce){
+  list.forEach(n=>{['screens/','screens/en/'].forEach(f=>{const p=new Image();p.src=f+n+'.webp'})});
+  setInterval(()=>{i=(i+1)%list.length;img.style.opacity=0;setTimeout(()=>{img.dataset.shot=list[i];img.src=(window.__lang==='ar'?'screens/':'screens/en/')+list[i]+'.webp';img.style.opacity=1},500)},3200);
+}
+if(!reduce){
+  const root=document.documentElement;
+  root.classList.add('anim');
+  let pending=[...document.querySelectorAll('.reveal')];
+  const reveal=vh=>{pending=pending.filter(el=>{const r=el.getBoundingClientRect();if(r.top<vh*.92){el.classList.add('on');return false}return true})};
+  const hero=document.querySelector('.hero'),shots=[...document.querySelectorAll('.shot')],fin=document.querySelector('.final');
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  let ticking=false;
+  const update=()=>{
+    ticking=false;
+    const vh=innerHeight,y=scrollY,max=root.scrollHeight-vh;
+    reveal(vh);
+    root.style.setProperty('--prog',max>0?(y/max).toFixed(4):0);
+    hero.style.setProperty('--sp',Math.min(1,y/(hero.offsetHeight*.9)).toFixed(3));
+    shots.forEach(s=>{const r=s.getBoundingClientRect();const c=(r.top+r.height/2-vh/2)/(vh*.5);s.style.setProperty('--t',clamp(c).toFixed(3));const p=Math.max(0,Math.min(1,c));const e=p*p*(3-2*p);s.firstElementChild.style.setProperty('--r',(e*180).toFixed(1))});
+    const fr=fin.getBoundingClientRect();fin.style.setProperty('--f',Math.max(0,Math.min(1,(vh-fr.top)/(vh*.6))).toFixed(3));
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);setTimeout(()=>{if(ticking)update()},120)}},{passive:true});
+  addEventListener('resize',update);
+  update();
+}
+}
+</script>
