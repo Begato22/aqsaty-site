@@ -158,7 +158,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .notice>svg{flex:none;width:24px;height:24px;color:var(--amber);margin-top:1px}
 .notice b{display:block;color:var(--amber);font-size:16px;margin-bottom:4px}
 .notice p{margin:0;color:var(--ink);font-size:14.5px;line-height:1.6;opacity:.9}
-.dl .tile .alt{font-size:13.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.dl .tile{position:relative}
+.dl .tile .alt{position:absolute;top:33px;inset-inline-end:24px;max-width:calc(100% - 96px);font-size:13px;line-height:1.35;text-align:end;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .dl .tile .alt:hover{color:var(--ink)}
 .cta{gap:10px;flex-wrap:nowrap}
 .cta .btn{white-space:nowrap;font-size:clamp(13px,1.05vw,16px);gap:clamp(6px,.6vw,8px);padding:15px clamp(10px,1.35vw,21px);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
@@ -181,6 +182,78 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .flow span{padding:8px 16px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff1a}
 .flow b{color:var(--green);font-size:20px}
 [dir=rtl] .flow b{transform:scaleX(-1)}
+/* MOBILE COMPACT: more per screen, less scrolling */
+@media(max-width:600px){
+body{font-size:15px;line-height:1.55}
+.in{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+nav.top{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.brand{font-size:19px;gap:8px}.brand img{width:32px;height:32px}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 70px);padding-bottom:28px}
+.hero .in{gap:8px}
+.hero h1,[dir=ltr] .hero h1{font-size:28px;line-height:1.2}
+.hero p.lead{font-size:14.5px;line-height:1.6;margin:10px 0 16px}
+.cta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cta .btn{padding:11px 10px;font-size:14px;gap:6px}
+.cta .btn svg{width:16px;height:16px}
+.more{display:none}
+.facts{gap:8px;margin-top:14px}
+.facts div{padding:8px 6px;border-radius:12px;text-align:center;align-items:center}
+.facts b{font-size:19px}.facts span{font-size:11.5px;line-height:1.3}
+.fan{height:330px;margin:10px 0 24px}
+.fan .p1,.fan .p3{--w:104px;top:14%}.fan .p2{--w:146px}
+.fan .p1{left:3%}.fan .p3{right:3%}
+.notif{bottom:-6%;padding:8px 10px;gap:8px;border-radius:14px;width:min(290px,92%)}
+.notif img{width:28px;height:28px}.notif b{font-size:12.5px}.notif span{font-size:11.5px}
+section{padding-block:36px}
+.sec-h{margin-bottom:18px}
+.sec-h h2{font-size:23px;line-height:1.25}
+.sec-h p{font-size:14px;margin-top:6px}
+.tag{font-size:12px;padding:2px 10px;margin-bottom:6px}
+/* each feature: text beside a small phone instead of a full-width phone below */
+.feat{grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding-block:16px;align-items:center}
+.feat:nth-child(even) .shot{order:0}
+.feat h3{font-size:17px;line-height:1.3;margin-bottom:6px}
+.feat p{font-size:13.5px;line-height:1.5;margin-bottom:8px}
+.feat ul{gap:3px;font-size:13px;line-height:1.4}
+.feat li{gap:7px}.feat li::before{width:6px;height:6px;translate:0 -1px}
+.shot{padding:10px 0;border-radius:16px}
+.shot .dev{--w:92px}
+.anim .feat .txt.reveal,.anim .feat:nth-child(even) .txt.reveal{transform:translateY(20px)}
+.anim .feat .txt.reveal.on{transform:none}
+/* steps as tight rows: number beside the text */
+.steps{gap:8px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;padding:12px 14px;border-radius:14px}
+.step i{grid-row:span 2;width:36px;height:36px;border-radius:10px;font-size:17px;margin:0}
+.step h3{font-size:16px;margin-bottom:2px}.step p{font-size:13.5px;line-height:1.45}
+/* cards two to a row */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{padding:12px;border-radius:14px}
+.tile svg{width:24px;height:24px;margin-bottom:6px}
+.tile h3{font-size:14.5px;line-height:1.3;margin-bottom:4px}
+.tile p{font-size:12.5px;line-height:1.45}
+.soon .tile{padding-top:34px}
+.soon .tile .badge{top:10px;inset-inline-end:10px;font-size:10.5px;padding:1px 8px}
+.flow{margin-top:12px;padding:10px;gap:6px;font-size:12.5px;border-radius:14px}
+.flow span{padding:5px 10px}.flow b{font-size:15px}
+.notice{padding:10px 12px;gap:10px;margin-bottom:10px;border-radius:12px}
+.notice>svg{width:20px;height:20px}
+.notice b{font-size:14px;margin-bottom:2px}.notice p{font-size:12.5px;line-height:1.5}
+.dl .tile{gap:2px}
+.dl .tile p{margin-bottom:8px}
+.dl .tile .btn{padding:9px 12px;font-size:13px;gap:6px;width:100%;justify-content:center}
+.dl .tile .btn svg{width:15px;height:15px}
+.dl .tile .alt{font-size:11.5px}
+.dl .tile.off{grid-column:1/-1;display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.dl .tile.off svg,.dl .tile.off h3{margin:0}
+.dl .tile.off p{grid-column:2;margin:0}
+.dl .tile.off .btn{grid-row:1/3;grid-column:3;width:auto}
+.final h2{font-size:24px}
+.final p{font-size:14px;margin:8px auto 16px}
+.final .btn{padding:11px 20px;font-size:15px}
+footer{padding-block:16px;font-size:12.5px}
+footer .in{gap:4px;flex-direction:column}
+}
+@media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr) 96px}.shot .dev{--w:80px}}
 </style>
 
 <div class="bar" aria-hidden="true"></div>
